@@ -1,0 +1,98 @@
+{
+  "certificates": [
+    {
+      "desc": "desc-1",
+      "id": "id-2",
+      "is_broken": false,
+      "is_default": false,
+      "issuer": {
+        "common_name": "common_name-3",
+        "country": "country-4",
+        "organization": "organization-5"
+      },
+      "key_types": "key_types-6",
+      "renewable": true,
+      "services": [
+        {
+          "display_name": "display_name-7",
+          "display_name_i18n": "display_name_i18n-8",
+          "isPkg": false,
+          "multiple_cert": true,
+          "owner": "root",
+          "service": "service-9",
+          "subscriber": "system",
+          "user_setable": false
+        }
+      ],
+      "signature_algorithm": "signature_algorithm-10",
+      "subject": {
+        "common_name": "common_name-11",
+        "sub_alt_name": [
+          "sub_alt_name-12",
+          "common_name-11"
+        ]
+      },
+      "user_deletable": false,
+      "valid_from": "May  6 00:00:00 2024 GMT",
+      "valid_till": "May  6 00:00:00 2034 GMT"
+    },
+    {
+      "desc": "desc-13",
+      "id": "id-14",
+      "is_broken": false,
+      "is_default": true,
+      "issuer": {
+        "common_name": "common_name-15"
+      },
+      "key_types": "",
+      "renewable": false,
+      "services": [
+        {
+          "display_name": "display_name-47",
+          "display_name_i18n": "display_name_i18n-48",
+          "isPkg": false,
+          "multiple_cert": true,
+          "owner": "root",
+          "service": "default",
+          "subscriber": "system",
+          "user_setable": true
+        },
+        {
+          "display_name": "display_name-16",
+          "display_name_i18n": "display_name_i18n-17",
+          "isPkg": false,
+          "owner": "root",
+          "service": "service-18",
+          "subscriber": "service-18"
+        },
+        {
+          "display_name": "display_name-29",
+          "isPkg": false,
+          "multiple_cert": true,
+          "owner": "root",
+          "service": "service-30",
+          "subscriber": "subscriber-31",
+          "user_setable": true
+        },
+        {
+          "display_name": "display_name-19",
+          "isPkg": false,
+          "owner": "root",
+          "service": "service-20",
+          "subscriber": "subscriber-21"
+        }
+      ],
+      "signature_algorithm": "signature_algorithm-10",
+      "subject": {
+        "common_name": "desc-13",
+        "sub_alt_name": [
+          "desc-13",
+          "display_name-42"
+        ]
+      },
+      "user_deletable": true,
+      "valid_from": "May  6 00:00:00 2024 GMT",
+      "valid_till": "May  6 00:00:00 2034 GMT"
+    }
+  ]
+}

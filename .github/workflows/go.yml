@@ -1,0 +1,50 @@
+# hq:begin _std_go/workflow_go.yml
+name: go
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    name: build, test, vulnerabilities
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # The toolchain comes from go.mod (GOTOOLCHAIN=auto resolves it); the
+      # module proxy and checksum database stay at their defaults.
+      - name: Set up Go
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: go.mod
+          cache: true
+
+      - name: Verify module integrity
+        run: go mod verify
+
+      - name: Build
+        run: go build -trimpath ./...
+
+      - name: Test
+        run: go test -race -shuffle=on ./...
+
+      # govulncheck at the version tools/go.mod pins, verified by tools/go.sum.
+      - name: govulncheck
+        run: go tool -modfile=tools/go.mod govulncheck ./...
+# hq:end

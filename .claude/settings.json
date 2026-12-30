@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "attribution": {
+    "commit": "",
+    "pr": ""
+  },
+  "autoMemoryEnabled": false,
+  "enabledPlugins": {
+    "gopls-lsp@claude-plugins-official": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(git status *)",
+      "Bash(git diff *)",
+      "Bash(git log *)"
+    ],
+    "ask": [
+      "Edit(**/docs/SPEC.md)",
+      "Edit(**/.claude/settings.json)"
+    ],
+    "deny": [
+      "Bash(* --no-verify*)",
+      "Bash(* --no-gpg-sign*)",
+      "Bash(git commit -n*)",
+      "Bash(git push *)",
+      "Bash(git tag *)",
+      "Bash(gh release *)",
+      "Bash(gh pr create*)",
+      "Bash(gh pr merge*)",
+      "Bash(*TF_ACC=*)",
+      "Bash(*DSM_PASSWORD*)",
+      "Bash(*goreleaser release*)"
+    ],
+    "disableBypassPermissionsMode": "disable"
+  },
+  "sandbox": {
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "denyWrite": [
+        "./docs/SPEC.md"
+      ]
+    }
+  }
+}

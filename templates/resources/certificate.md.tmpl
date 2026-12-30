@@ -1,0 +1,55 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.RenderedProviderName}}"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{ tffile .ExampleFile }}
+
+## Renewal
+
+A renewed certificate is imported into the same DSM certificate: the id stays, and so do the services that use it. The private key is sent whenever the certificate or its chain is sent.
+
+## Use by services
+
+The provider does not choose which services use a certificate. Do that in DSM's certificate settings, or make the certificate the default.
+
+## The default certificate
+
+Set `set_as_default = true` to make the certificate DSM's default. DSM always has one, so it cannot be set to `false` on the default: make another certificate the default instead.
+
+**This can cut the provider's own connection.** DSM may then show this certificate to the provider. It must be valid for the name in the provider's `host`, and its authority must be trusted, if need be through `ca_certificate`. Otherwise every later request fails. The plan warns where the certificate does not verify.
+
+## Destroy
+
+The certificate is not destroyed while a DSM service uses it, while it is the default, or where DSM does not say. The plan then ends with an error, and nothing of that run is applied.
+
+A renewal needs no new resource: change the files, and the certificate is replaced in place. To move the default to another resource, apply twice:
+
+1. Add the new certificate with `set_as_default = true`, and remove `set_as_default` from the old one. With both set, each plan takes the default back.
+2. Remove the old certificate. Where services still use it, give them another one in DSM first.
+
+To stop managing a certificate and keep it in DSM, use a [`removed` block](https://developer.hashicorp.com/terraform/language/block/removed) with `destroy = false`.
+
+<!-- markdownlint-disable MD012 MD022 -->
+{{ .SchemaMarkdown | trimspace }}
+<!-- markdownlint-enable MD012 MD022 -->
+
+## Import
+
+The import takes the DSM id or the description, in a configuration. Where several certificates have the description, the error lists their ids:
+
+{{ tffile .ImportIDConfigFile }}
+
+or on the command line:
+
+{{ codefile "shell" .ImportFile }}
+
+DSM does not return the PEM files. The first plan after an import therefore shows `certificate` as a change, and `intermediate` where you set it. An unset `set_as_default` shows as known after the apply, and keeps its value. Applying it compares the certificate's names and dates with what DSM reports, and sends the certificate only where they differ. DSM does not report the chain: a certificate with one, in either argument, is sent once. The plan warns of it, since DSM restarts its web server then.

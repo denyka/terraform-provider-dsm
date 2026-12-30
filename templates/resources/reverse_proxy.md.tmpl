@@ -1,0 +1,40 @@
+---
+page_title: "{{.Name}} {{.Type}} - {{.RenderedProviderName}}"
+subcategory: ""
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# {{.Name}} ({{.Type}})
+
+{{ .Description | trimspace }}
+
+## Example Usage
+
+{{ tffile .ExampleFile }}
+
+## The provider's own address
+
+An entry at the address the provider itself uses can cut its connection to DSM. The plan warns only where the source has exactly the hostname and port of the provider's `host`. It cannot recognise another name or address of the same NAS.
+
+## Access control
+
+**A new entry has no access control profile**, so everyone who reaches its address reaches the service. Set the profile in DSM. If the entry is deleted in DSM, the next apply creates it again without the profile, and with DSM's default timeouts.
+
+## Destroy
+
+The entry is deleted without a further question. To stop managing an entry and keep it in DSM, use a [`removed` block](https://developer.hashicorp.com/terraform/language/block/removed) with `destroy = false`.
+
+<!-- markdownlint-disable MD012 MD022 -->
+{{ .SchemaMarkdown | trimspace }}
+<!-- markdownlint-enable MD012 MD022 -->
+
+## Import
+
+The import takes the DSM id or the description, in a configuration:
+
+{{ tffile .ImportIDConfigFile }}
+
+or on the command line:
+
+{{ codefile "shell" .ImportFile }}
