@@ -1,0 +1,57 @@
+# hq:begin _setup_hygiene/gitignore_process.fragment
+# Development process and scratch, and the link into it that some tools place
+.dev/
+.tmp/
+.superpowers
+# Claude Code's runtime state, left in each directory it writes in
+**/.claude/.cc-writes/
+# hq:end
+# hq:begin _setup_hygiene/gitignore_noise.fragment
+# OS noise
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+*:Zone.Identifier
+
+# Editors
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+*.sublime-*
+# hq:end
+# hq:begin _std_git/gitignore_secrets.fragment
+# Secrets are never tracked; archives only
+*.pem
+*.key
+*.p12
+*.pfx
+*.ppk
+*.jks
+*.keystore
+*.kdbx
+.netrc
+.pypirc
+.env
+.env.*
+*.env
+# placeholder templates are tracked on purpose
+!.env*.example
+!.env*.j2
+!.env*.tmpl
+id_rsa
+id_ed25519
+id_ecdsa
+id_dsa
+# hq:end
+# hq:begin _std_go/gitignore_go.fragment
+# Go
+coverage.out
+*.test
+# hq:end
+# hq:begin _std_node/gitignore_dist.fragment
+# Build output of a Go, Node or Python package
+dist/
+# hq:end

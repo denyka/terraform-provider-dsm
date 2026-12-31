@@ -1,0 +1,39 @@
+---
+page_title: "Synology DSM Provider"
+description: |-
+{{ .Description | plainmarkdown | trimspace | prefixlines "  " }}
+---
+
+# Synology DSM Provider
+
+{{ .Description | trimspace }} It needs Terraform 1.11 or later. It is not affiliated with Synology Inc.
+
+## Example Usage
+
+{{ tffile "examples/provider/provider.tf" }}
+
+## The DSM account
+
+The account must be a DSM administrator, and the provider does not support two-factor sign-in. The password alone therefore protects it:
+
+- Create a separate administrator account for Terraform, with a long random password.
+- Pass the password in `DSM_PASSWORD`, not in the configuration.
+- Make sure that DSM does not enforce two-factor sign-in for this account. Where it does, the sign-in fails, and the error says so.
+
+A refused sign-in is never retried, since DSM's Auto Block could shut your machine out.
+
+## The connection
+
+The provider accepts `https` only, and verifies DSM's certificate. Where a private authority signed it, set `ca_certificate`. The switches `insecure` and `allow_http` weaken this; each one causes a warning.
+
+## How it behaves
+
+- DSM's API for these settings is undocumented, and may answer "success" to a write it ignored. The provider reads back every write and compares it with what DSM returns. Where DSM does not return a value, the page of the resource says so.
+- Changes to one part of DSM run one after another, whatever Terraform's parallelism. This holds within one provider configuration: do not run two against the same NAS at once.
+- After a change to a certificate or a reverse proxy entry, the provider waits a few seconds, since DSM may restart its web server. Many changes in one apply can take minutes.
+- A switch that you leave out, such as `websocket`, keeps the value it has in DSM. The exceptions are in its description.
+- What the provider does not manage, such as a reverse proxy entry's timeouts, stays as it is.
+
+<!-- markdownlint-disable MD012 MD022 -->
+{{ .SchemaMarkdown | trimspace }}
+<!-- markdownlint-enable MD012 MD022 -->

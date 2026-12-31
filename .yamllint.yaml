@@ -1,0 +1,20 @@
+# hq:begin _setup_hygiene/yamllint.yaml
+extends: default
+rules:
+  line-length:
+    max: 120
+    allow-non-breakable-inline-mappings: true
+  truthy:
+    # GitHub workflows use the bare key `on:`
+    check-keys: false
+  document-start: disable
+  comments:
+    min-spaces-from-content: 1
+  # ansible-lint refuses a yamllint config that differs on these
+  comments-indentation: false
+  braces:
+    max-spaces-inside: 1
+  octal-values:
+    forbid-implicit-octal: true
+    forbid-explicit-octal: true
+# hq:end

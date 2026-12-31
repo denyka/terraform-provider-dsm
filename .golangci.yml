@@ -1,0 +1,27 @@
+# hq:begin _std_go/golangci.yml
+# .golangci.yml — security and correctness linters on, formatting enforced, every //nolint named
+# and explained.
+version: "2"
+linters:
+  # standard: errcheck, govet, ineffassign, staticcheck, unused
+  default: standard
+  enable:
+    - gosec
+    - bodyclose
+    - noctx
+    - errorlint
+    - nolintlint
+  settings:
+    gosec:
+      severity: medium
+      confidence: medium
+    nolintlint:
+      require-explanation: true
+      require-specific: true
+formatters:
+  enable:
+    - goimports
+run:
+  timeout: 5m
+  modules-download-mode: readonly
+# hq:end

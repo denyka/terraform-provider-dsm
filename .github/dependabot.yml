@@ -1,0 +1,22 @@
+# hq:begin _setup_hygiene/dependabot_header.yaml.fragment
+# The ecosystems the repository owns; the pins inside the marked template
+# blocks (workflows, hooks, the CI requirements) move with their templates.
+version: 2
+updates:
+  # hq:end
+  # hq:begin _std_go/dependabot_go.yaml.fragment
+  - package-ecosystem: gomod
+    directories:
+      - /
+      - /tools
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      go:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: "deps"
+      # hq:end
